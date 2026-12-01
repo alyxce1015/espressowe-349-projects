@@ -1,8 +1,10 @@
-function Header() {
+function Header({ title, userName }) {
+    const letter = userName ? userName[0].toUpperCase() : '?';
+
     return (
         <header>
-            <h1 className="subtitle">Here's what's happening with your cards.</h1>
-            <span className="avatar">A</span>
+            <h1 className="subtitle">{title}</h1>
+            <span className="avatar">{letter}</span>
         </header>
     );
 }

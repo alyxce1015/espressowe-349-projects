@@ -1,6 +1,11 @@
 import CreditCard from './CreditCard.jsx';
 
-function CardList({ cards }) {
+function CardList({ cards, onViewAll }) {
+    function handleViewAll(e) {
+        e.preventDefault();
+        onViewAll();
+    }
+
     return (
         <section>
             <div className="section-top">
@@ -8,7 +13,7 @@ function CardList({ cards }) {
                     <h2>My Cards</h2>
                     <p className="section-text">All your credit cards in one place.</p>
                 </div>
-                <a href="#" className="link">View all →</a>
+                <a href="#" className="link" onClick={handleViewAll}>View all →</a>
             </div>
 
             <div className="cards">

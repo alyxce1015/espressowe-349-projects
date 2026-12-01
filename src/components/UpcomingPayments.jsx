@@ -1,6 +1,11 @@
 import { formatMoney, formatDueDate, findCard } from '../utils.js';
 
-function UpcomingPayments({ payments, cards }) {
+function UpcomingPayments({ payments, cards, onViewAll }) {
+    function handleViewAll(e) {
+        e.preventDefault();
+        onViewAll();
+    }
+
     return (
         <article className="box">
             <div className="section-top">
@@ -8,7 +13,7 @@ function UpcomingPayments({ payments, cards }) {
                     <h2>Upcoming Payments</h2>
                     <p className="section-text">Stay ahead of your due dates.</p>
                 </div>
-                <a href="#" className="link">View all →</a>
+                <a href="#" className="link" onClick={handleViewAll}>View all →</a>
             </div>
 
             {payments.map((payment) => {
@@ -33,7 +38,7 @@ function UpcomingPayments({ payments, cards }) {
                 );
             })}
 
-            <a href="#" className="box-link">See all payment dates →</a>
+            <a href="#" className="box-link" onClick={handleViewAll}>See all payment dates →</a>
         </article>
     );
 }

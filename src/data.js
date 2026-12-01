@@ -1,9 +1,18 @@
 // starting demo data (resets when the page reloads)
 
 export const initialCards = [
-    { id: 1, bank: 'CHASE', name: 'Freedom Unlimited', last4: '4821', limit: 8000, balance: 1240.5, network: 'VISA', color: 'dark' },
-    { id: 2, bank: 'CHASE', name: 'Freedom Flex', last4: '1936', limit: 6800, balance: 685.3, network: 'VISA', color: 'cream' },
-    { id: 3, bank: 'CITI', name: 'Double Cash', last4: '7302', limit: 10000, balance: 1320, network: 'MASTERCARD', color: 'dark' },
+    {
+        id: 1, bank: 'CHASE', name: 'Freedom Unlimited', last4: '4821', limit: 8000, balance: 1240.5, network: 'VISA', color: 'dark',
+        benefits: ['1.5% cash back on all purchases', '3% cash back on dining', 'No annual fee'],
+    },
+    {
+        id: 2, bank: 'CHASE', name: 'Freedom Flex', last4: '1936', limit: 6800, balance: 685.3, network: 'VISA', color: 'cream',
+        benefits: ['5% cash back on rotating categories', '3% cash back at drugstores', 'Cell phone protection'],
+    },
+    {
+        id: 3, bank: 'CITI', name: 'Double Cash', last4: '7302', limit: 10000, balance: 1320, network: 'MASTERCARD', color: 'dark',
+        benefits: ['2% cash back (1% when you buy, 1% when you pay)', 'No annual fee'],
+    },
 ];
 
 export const initialPayments = [
