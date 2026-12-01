@@ -1,4 +1,6 @@
-function UpcomingPayments() {
+import { formatMoney, formatDueDate, findCard } from '../utils.js';
+
+function UpcomingPayments({ payments, cards }) {
     return (
         <article className="box">
             <div className="section-top">
@@ -9,35 +11,27 @@ function UpcomingPayments() {
                 <a href="#" className="link">View all →</a>
             </div>
 
-            <div className="payment">
-                <div className="date">
-                    <span>OCT</span>
-                    <strong>18</strong>
-                </div>
-                <div className="info">
-                    <strong>Freedom Unlimited</strong>
-                    <span>Minimum payment due</span>
-                </div>
-                <div className="amount">
-                    <strong>$40.00</strong>
-                    <span className="tag">Upcoming</span>
-                </div>
-            </div>
+            {payments.map((payment) => {
+                const date = formatDueDate(payment.dueDate);
+                const card = findCard(cards, payment.cardId);
 
-            <div className="payment">
-                <div className="date">
-                    <span>OCT</span>
-                    <strong>24</strong>
-                </div>
-                <div className="info">
-                    <strong>Freedom Flex</strong>
-                    <span>Minimum payment due</span>
-                </div>
-                <div className="amount">
-                    <strong>$25.00</strong>
-                    <span className="tag">Upcoming</span>
-                </div>
-            </div>
+                return (
+                    <div className="payment" key={payment.id}>
+                        <div className="date">
+                            <span>{date.month}</span>
+                            <strong>{date.day}</strong>
+                        </div>
+                        <div className="info">
+                            <strong>{card ? card.name : 'Unknown card'}</strong>
+                            <span>Minimum payment due</span>
+                        </div>
+                        <div className="amount">
+                            <strong>{formatMoney(payment.amount)}</strong>
+                            <span className="tag">Upcoming</span>
+                        </div>
+                    </div>
+                );
+            })}
 
             <a href="#" className="box-link">See all payment dates →</a>
         </article>

@@ -1,6 +1,6 @@
 import CreditCard from './CreditCard.jsx';
 
-function CardList() {
+function CardList({ cards }) {
     return (
         <section>
             <div className="section-top">
@@ -12,8 +12,9 @@ function CardList() {
             </div>
 
             <div className="cards">
-                <CreditCard bank="CHASE" name="Freedom Unlimited" last4="4821" balance="$1,240.50" network="VISA" color="dark" />
-                <CreditCard bank="CHASE" name="Freedom Flex" last4="1936" balance="$685.30" network="VISA" color="cream" />
+                {cards.map((card) => (
+                    <CreditCard key={card.id} card={card} />
+                ))}
 
                 <a href="#" className="add-card">
                     <span className="plus">+</span>

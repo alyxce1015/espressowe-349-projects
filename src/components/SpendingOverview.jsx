@@ -1,4 +1,11 @@
-function SpendingOverview() {
+import { formatMoney, getTotals } from '../utils.js';
+
+// colors repeat if there are more cards than colors
+const colors = ['brown', 'tan', 'gray'];
+
+function SpendingOverview({ cards }) {
+    const totals = getTotals(cards);
+
     return (
         <article className="box">
             <div className="section-top">
@@ -10,41 +17,26 @@ function SpendingOverview() {
 
             <div className="total">
                 <span>Total balance</span>
-                <strong>$3,245.80</strong>
+                <strong>{formatMoney(totals.balance)}</strong>
             </div>
 
-            <div className="row">
-                <div className="row-label">
-                    <span className="dot brown"></span>
-                    <span>Freedom Unlimited</span>
-                    <strong>$1,240.50</strong>
-                </div>
-                <div className="bar">
-                    <div className="bar-fill" style={{ width: '38.2%' }}></div>
-                </div>
-            </div>
+            {cards.map((card, index) => {
+                const color = colors[index % colors.length];
+                const share = totals.balance > 0 ? (card.balance / totals.balance) * 100 : 0;
 
-            <div className="row">
-                <div className="row-label">
-                    <span className="dot tan"></span>
-                    <span>Freedom Flex</span>
-                    <strong>$685.30</strong>
-                </div>
-                <div className="bar">
-                    <div className="bar-fill tan" style={{ width: '21.1%' }}></div>
-                </div>
-            </div>
-
-            <div className="row">
-                <div className="row-label">
-                    <span className="dot gray"></span>
-                    <span>Other cards</span>
-                    <strong>$1,320.00</strong>
-                </div>
-                <div className="bar">
-                    <div className="bar-fill gray" style={{ width: '40.7%' }}></div>
-                </div>
-            </div>
+                return (
+                    <div className="row" key={card.id}>
+                        <div className="row-label">
+                            <span className={'dot ' + color}></span>
+                            <span>{card.name}</span>
+                            <strong>{formatMoney(card.balance)}</strong>
+                        </div>
+                        <div className="bar">
+                            <div className={'bar-fill ' + color} style={{ width: share.toFixed(1) + '%' }}></div>
+                        </div>
+                    </div>
+                );
+            })}
 
             <p className="note">Demo data for display purposes only.</p>
         </article>
