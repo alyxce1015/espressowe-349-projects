@@ -29,3 +29,17 @@ export function formatDueDate(dateText) {
 export function findCard(cards, id) {
     return cards.find((card) => card.id === id);
 }
+
+// keeps money math at 2 decimal places (0.1 + 0.2 problem)
+export function roundCents(amount) {
+    return Math.round(amount * 100) / 100;
+}
+
+// today's date as "YYYY-MM-DD" in the user's own time zone
+export function todayText() {
+    const today = new Date();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+
+    return today.getFullYear() + '-' + month + '-' + day;
+}

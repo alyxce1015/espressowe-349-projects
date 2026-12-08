@@ -1,6 +1,12 @@
-import { formatMoney, formatDueDate, findCard } from '../utils.js';
+import PaymentRow from './PaymentRow.jsx';
+import { findCard } from '../utils.js';
 
-function UpcomingPayments({ payments, cards, onViewAll }) {
+function UpcomingPayments({ payments, cards, onMarkPaid, onViewAll }) {
+    // only unpaid payments, soonest first
+    const upcoming = payments
+        .filter((payment) => !payment.paid)
+        .sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+
     function handleViewAll(e) {
         e.preventDefault();
         onViewAll();
@@ -16,27 +22,16 @@ function UpcomingPayments({ payments, cards, onViewAll }) {
                 <a href="#" className="link" onClick={handleViewAll}>View all →</a>
             </div>
 
-            {payments.map((payment) => {
-                const date = formatDueDate(payment.dueDate);
-                const card = findCard(cards, payment.cardId);
+            {upcoming.length === 0 && <p className="note">You're all caught up. ☕</p>}
 
-                return (
-                    <div className="payment" key={payment.id}>
-                        <div className="date">
-                            <span>{date.month}</span>
-                            <strong>{date.day}</strong>
-                        </div>
-                        <div className="info">
-                            <strong>{card ? card.name : 'Unknown card'}</strong>
-                            <span>Minimum payment due</span>
-                        </div>
-                        <div className="amount">
-                            <strong>{formatMoney(payment.amount)}</strong>
-                            <span className="tag">Upcoming</span>
-                        </div>
-                    </div>
-                );
-            })}
+            {upcoming.map((payment) => (
+                <PaymentRow
+                    key={payment.id}
+                    payment={payment}
+                    card={findCard(cards, payment.cardId)}
+                    onMarkPaid={onMarkPaid}
+                />
+            ))}
 
             <a href="#" className="box-link" onClick={handleViewAll}>See all payment dates →</a>
         </article>

@@ -3,7 +3,7 @@ import CardList from '../components/CardList.jsx';
 import UpcomingPayments from '../components/UpcomingPayments.jsx';
 import SpendingOverview from '../components/SpendingOverview.jsx';
 
-function Dashboard({ cards, payments, onAddCard, onRemoveCard, onNavigate }) {
+function Dashboard({ cards, payments, onAddCard, onRemoveCard, onMarkPaid, onNavigate }) {
     return (
         <>
             {/* totals */}
@@ -19,7 +19,12 @@ function Dashboard({ cards, payments, onAddCard, onRemoveCard, onNavigate }) {
 
             {/* payments and spending */}
             <section className="two-col">
-                <UpcomingPayments payments={payments} cards={cards} onViewAll={() => onNavigate('payments')} />
+                <UpcomingPayments
+                    payments={payments}
+                    cards={cards}
+                    onMarkPaid={onMarkPaid}
+                    onViewAll={() => onNavigate('payments')}
+                />
                 <SpendingOverview cards={cards} />
             </section>
         </>

@@ -9,6 +9,7 @@ import PaymentsView from './views/PaymentsView.jsx';
 import BenefitsView from './views/BenefitsView.jsx';
 import SettingsView from './views/SettingsView.jsx';
 import { initialCards, initialPayments, initialTransactions } from './data.js';
+import { roundCents } from './utils.js';
 
 // text shown at the top of each screen
 const titles = {
@@ -39,6 +40,32 @@ function App() {
         setTransactions(transactions.filter((transaction) => transaction.cardId !== id));
     }
 
+    // changes one card's balance by amount (positive = spend, negative = pay off)
+    function changeBalance(cardId, amount) {
+        setCards(cards.map((card) => {
+            if (card.id !== cardId) {
+                return card;
+            }
+            return { ...card, balance: Math.max(0, roundCents(card.balance + amount)) };
+        }));
+    }
+
+    function markPaid(id) {
+        const payment = payments.find((p) => p.id === id);
+
+        setPayments(payments.map((p) => (p.id === id ? { ...p, paid: true } : p)));
+        changeBalance(payment.cardId, -payment.amount);
+    }
+
+    function addPayment(payment) {
+        setPayments([...payments, { ...payment, id: Date.now() }]);
+    }
+
+    function addTransaction(transaction) {
+        setTransactions([...transactions, { ...transaction, id: Date.now() }]);
+        changeBalance(transaction.cardId, transaction.amount);
+    }
+
     return (
         <div className="wrapper">
             <Sidebar view={view} onNavigate={setView} />
@@ -52,12 +79,17 @@ function App() {
                         payments={payments}
                         onAddCard={addCard}
                         onRemoveCard={removeCard}
+                        onMarkPaid={markPaid}
                         onNavigate={setView}
                     />
                 )}
                 {view === 'cards' && <MyCardsView cards={cards} onAddCard={addCard} onRemoveCard={removeCard} />}
-                {view === 'transactions' && <TransactionsView transactions={transactions} cards={cards} />}
-                {view === 'payments' && <PaymentsView payments={payments} cards={cards} />}
+                {view === 'transactions' && (
+                    <TransactionsView transactions={transactions} cards={cards} onAddTransaction={addTransaction} />
+                )}
+                {view === 'payments' && (
+                    <PaymentsView payments={payments} cards={cards} onMarkPaid={markPaid} onAddPayment={addPayment} />
+                )}
                 {view === 'benefits' && <BenefitsView cards={cards} />}
                 {view === 'settings' && <SettingsView userName={userName} onChangeName={setUserName} />}
 

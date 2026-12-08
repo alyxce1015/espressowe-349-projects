@@ -465,6 +465,18 @@ nav {
     color: black;
 }
 
+.btn.small {
+    display: block;
+    margin: 8px 0 0 auto;
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+.tag.paid {
+    background-color: black;
+    color: white;
+}
+
 .remove-btn {
     margin-top: 15px;
     padding: 4px 8px;
