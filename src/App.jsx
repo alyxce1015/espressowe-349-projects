@@ -27,6 +27,18 @@ function App() {
     const [payments, setPayments] = useState(initialPayments);
     const [transactions, setTransactions] = useState(initialTransactions);
 
+    function addCard(card) {
+        // Date.now() gives a simple unique id; new cards start with no benefits listed
+        setCards([...cards, { ...card, id: Date.now(), benefits: [] }]);
+    }
+
+    function removeCard(id) {
+        // also remove anything that belonged to that card
+        setCards(cards.filter((card) => card.id !== id));
+        setPayments(payments.filter((payment) => payment.cardId !== id));
+        setTransactions(transactions.filter((transaction) => transaction.cardId !== id));
+    }
+
     return (
         <div className="wrapper">
             <Sidebar view={view} onNavigate={setView} />
@@ -34,8 +46,16 @@ function App() {
             <main>
                 <Header title={titles[view]} userName={userName} />
 
-                {view === 'dashboard' && <Dashboard cards={cards} payments={payments} onNavigate={setView} />}
-                {view === 'cards' && <MyCardsView cards={cards} />}
+                {view === 'dashboard' && (
+                    <Dashboard
+                        cards={cards}
+                        payments={payments}
+                        onAddCard={addCard}
+                        onRemoveCard={removeCard}
+                        onNavigate={setView}
+                    />
+                )}
+                {view === 'cards' && <MyCardsView cards={cards} onAddCard={addCard} onRemoveCard={removeCard} />}
                 {view === 'transactions' && <TransactionsView transactions={transactions} cards={cards} />}
                 {view === 'payments' && <PaymentsView payments={payments} cards={cards} />}
                 {view === 'benefits' && <BenefitsView cards={cards} />}

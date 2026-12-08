@@ -1,31 +1,22 @@
-import CreditCard from '../components/CreditCard.jsx';
+import CardList from '../components/CardList.jsx';
 import { formatMoney } from '../utils.js';
 
-function MyCardsView({ cards }) {
+function MyCardsView({ cards, onAddCard, onRemoveCard }) {
     return (
         <>
-            <section>
-                <div className="section-top">
-                    <div>
-                        <h2>My Cards</h2>
-                        <p className="section-text">You have {cards.length} card{cards.length === 1 ? '' : 's'}.</p>
-                    </div>
-                </div>
-
-                <div className="cards">
-                    {cards.map((card) => (
-                        <CreditCard key={card.id} card={card} />
-                    ))}
-                </div>
-            </section>
+            <CardList cards={cards} onAdd={onAddCard} onRemove={onRemoveCard} />
 
             <section className="box">
                 <div className="section-top">
                     <div>
                         <h2>Card Details</h2>
-                        <p className="section-text">Limits and usage for each card.</p>
+                        <p className="section-text">
+                            You have {cards.length} card{cards.length === 1 ? '' : 's'}. Limits and usage for each card.
+                        </p>
                     </div>
                 </div>
+
+                {cards.length === 0 && <p className="note">Add a card to see its details here.</p>}
 
                 <table className="table">
                     <thead>
