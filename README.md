@@ -12,9 +12,9 @@ Unice Cho
 ## Features
 
 - **Dashboard** – total credit limit, current balance, available credit, upcoming payments and spending overview, all calculated from your cards
-- **My Cards** – add a card (with form validation) or remove one, plus a table of each card's limit and usage
-- **Transactions** – record a purchase on a card (it can't go over the card's limit) and filter the list by card
-- **Payments** – add payment due dates and mark them as paid, which lowers that card's balance
+- **My Cards** – add, edit or remove a card (with form validation), plus a table of each card's limit and usage
+- **Transactions** – record a purchase on a card (it can't go over the card's limit), delete one, and filter the list by card
+- **Payments** – add payment due dates and mark them as paid (lowers that card's balance) or undo it
 - **Card Benefits** – perks for each card
 - **Settings** – change your display name (updates the avatar)
 

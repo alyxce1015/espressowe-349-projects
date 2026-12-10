@@ -1,23 +1,39 @@
 import { useState } from 'react';
 import CreditCard from './CreditCard.jsx';
-import AddCardForm from './AddCardForm.jsx';
+import CardForm from './CardForm.jsx';
+import { findCard } from '../utils.js';
 
-function CardList({ cards, onAdd, onRemove, onViewAll }) {
-    const [showForm, setShowForm] = useState(false);
+function CardList({ cards, onAdd, onUpdate, onRemove, onViewAll }) {
+    const [adding, setAdding] = useState(false);
+    const [editingId, setEditingId] = useState(null);
+
+    // undefined if nothing is being edited (or that card was removed)
+    const editingCard = findCard(cards, editingId);
 
     function handleViewAll(e) {
         e.preventDefault();
         onViewAll();
     }
 
-    function handleOpenForm(e) {
+    function handleOpenAdd(e) {
         e.preventDefault();
-        setShowForm(true);
+        setEditingId(null);
+        setAdding(true);
+    }
+
+    function handleOpenEdit(id) {
+        setAdding(false);
+        setEditingId(id);
     }
 
     function handleAdd(card) {
         onAdd(card);
-        setShowForm(false);
+        setAdding(false);
+    }
+
+    function handleUpdate(changes) {
+        onUpdate(editingId, changes);
+        setEditingId(null);
     }
 
     return (
@@ -32,11 +48,11 @@ function CardList({ cards, onAdd, onRemove, onViewAll }) {
 
             <div className="cards">
                 {cards.map((card) => (
-                    <CreditCard key={card.id} card={card} onRemove={onRemove} />
+                    <CreditCard key={card.id} card={card} onEdit={handleOpenEdit} onRemove={onRemove} />
                 ))}
 
-                {!showForm && (
-                    <a href="#" className="add-card" onClick={handleOpenForm}>
+                {!adding && (
+                    <a href="#" className="add-card" onClick={handleOpenAdd}>
                         <span className="plus">+</span>
                         <strong>Add a credit card</strong>
                         <span>Keep all your cards together</span>
@@ -44,7 +60,17 @@ function CardList({ cards, onAdd, onRemove, onViewAll }) {
                 )}
             </div>
 
-            {showForm && <AddCardForm onAdd={handleAdd} onCancel={() => setShowForm(false)} />}
+            {adding && <CardForm onSave={handleAdd} onCancel={() => setAdding(false)} />}
+
+            {/* key makes the form start fresh when switching to a different card */}
+            {editingCard && (
+                <CardForm
+                    key={editingCard.id}
+                    card={editingCard}
+                    onSave={handleUpdate}
+                    onCancel={() => setEditingId(null)}
+                />
+            )}
         </section>
     );
 }

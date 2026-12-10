@@ -1,6 +1,6 @@
 import { formatMoney, formatDueDate } from '../utils.js';
 
-function PaymentRow({ payment, card, onMarkPaid }) {
+function PaymentRow({ payment, card, onMarkPaid, onMarkUnpaid }) {
     const date = formatDueDate(payment.dueDate);
 
     return (
@@ -19,6 +19,11 @@ function PaymentRow({ payment, card, onMarkPaid }) {
                 {!payment.paid && onMarkPaid && (
                     <button type="button" className="btn small" onClick={() => onMarkPaid(payment.id)}>
                         Mark as paid
+                    </button>
+                )}
+                {payment.paid && onMarkUnpaid && (
+                    <button type="button" className="btn small secondary" onClick={() => onMarkUnpaid(payment.id)}>
+                        Undo
                     </button>
                 )}
             </div>

@@ -33,8 +33,14 @@ function validate(form) {
     return '';
 }
 
-function AddCardForm({ onAdd, onCancel }) {
-    const [form, setForm] = useState(emptyForm);
+// used for both adding a new card and editing an existing one (pass `card` to edit)
+function CardForm({ card, onSave, onCancel }) {
+    // inputs hold text, so numbers from an existing card are turned into strings
+    const startingForm = card
+        ? { ...card, limit: String(card.limit), balance: String(card.balance) }
+        : emptyForm;
+
+    const [form, setForm] = useState(startingForm);
     const [error, setError] = useState('');
 
     // one change handler for every input, using the input's name
@@ -51,7 +57,7 @@ function AddCardForm({ onAdd, onCancel }) {
             return;
         }
 
-        onAdd({
+        onSave({
             bank: form.bank.trim().toUpperCase(),
             name: form.name.trim(),
             last4: form.last4,
@@ -66,7 +72,7 @@ function AddCardForm({ onAdd, onCancel }) {
 
     return (
         <form className="box add-form" onSubmit={handleSubmit}>
-            <h2>Add a credit card</h2>
+            <h2>{card ? 'Edit ' + card.name : 'Add a credit card'}</h2>
 
             <div className="form-grid">
                 <label className="field">
@@ -110,11 +116,11 @@ function AddCardForm({ onAdd, onCancel }) {
             {error && <p className="form-error">{error}</p>}
 
             <div className="form-actions">
-                <button type="submit" className="btn">Add card</button>
+                <button type="submit" className="btn">{card ? 'Save changes' : 'Add card'}</button>
                 <button type="button" className="btn secondary" onClick={onCancel}>Cancel</button>
             </div>
         </form>
     );
 }
 
-export default AddCardForm;
+export default CardForm;

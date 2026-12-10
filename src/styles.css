@@ -28,20 +28,28 @@ section {
     min-height: 100vh;
 }
 
+/* content stops growing on very wide screens and stays centered */
 main {
     flex: 1;
     padding: 25px;
     min-width: 0;
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
     margin-bottom: 30px;
 }
 
 footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px 15px;
     color: #666666;
     font-size: 12px;
     text-align: center;
@@ -49,18 +57,26 @@ footer {
     border-top: 1px solid #cccccc;
 }
 
-/* sidebar */
+/* sidebar (stays in place while the page scrolls) */
 .sidebar {
     width: 230px;
+    flex-shrink: 0;
     padding: 20px;
     border-right: 1px solid #cccccc;
     background-color: white;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
 }
 
 .logo {
     display: flex;
     align-items: center;
     margin-bottom: 35px;
+    color: black;
+    font-weight: bold;
+    text-decoration: none;
 }
 
 .logo-icon {
@@ -88,6 +104,7 @@ nav {
     margin-bottom: 5px;
     color: #333333;
     text-decoration: none;
+    white-space: nowrap;
 }
 
 .nav-link.active {
@@ -127,14 +144,14 @@ nav {
     text-align: center;
 }
 
-/* stats */
+/* stats (boxes wrap onto new rows when there isn't room) */
 .stats {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
     gap: 15px;
 }
 
 .stat {
-    flex: 1;
     padding: 20px;
     border: 1px solid #cccccc;
     background-color: white;
@@ -183,8 +200,10 @@ nav {
 /* section headings */
 .section-top {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
     margin-bottom: 15px;
 }
 
@@ -193,14 +212,14 @@ nav {
     text-decoration: underline;
 }
 
-/* credit cards */
+/* credit cards (as many per row as fit, each at least 240px wide) */
 .cards {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
     gap: 15px;
 }
 
 .card {
-    flex: 1;
     padding: 20px;
     min-height: 180px;
     border: 1px solid black;
@@ -221,6 +240,7 @@ nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
 }
 
 .bank {
@@ -242,14 +262,19 @@ nav {
     margin-top: 20px;
     margin-bottom: 15px;
     letter-spacing: 2px;
+    white-space: nowrap;
 }
 
+/* label sits on its own line above the balance */
 .small-label {
+    display: block;
     font-size: 11px;
+    margin-bottom: 4px;
 }
 
 .network {
     font-size: 16px;
+    white-space: nowrap;
 }
 
 .add-card {
@@ -257,10 +282,19 @@ nav {
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    min-height: 180px;
     padding: 20px;
     border: 1px dashed #666666;
     background-color: white;
     color: black;
+    text-align: center;
+    text-decoration: none;
+    gap: 5px;
+}
+
+.add-card span:last-child {
+    color: #666666;
+    font-size: 13px;
 }
 
 .plus {
@@ -269,22 +303,25 @@ nav {
     background-color: #eeeeee;
 }
 
-/* payments and spending */
+/* payments and spending (side by side only when both fit) */
 .two-col {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
     gap: 20px;
 }
 
 .box {
-    flex: 1;
     padding: 20px;
     border: 1px solid #cccccc;
     background-color: white;
+    min-width: 0;
 }
 
 .box-link {
+    display: block;
     color: #333333;
     border-top: 1px solid #cccccc;
+    margin-top: 10px;
     padding-top: 15px;
 }
 
@@ -297,14 +334,29 @@ nav {
     gap: 10px;
 }
 
+/* month on top, day underneath */
 .date {
-    padding: 10px;
+    min-width: 55px;
+    padding: 8px 10px;
     background-color: #eeeeee;
     text-align: center;
 }
 
+.date span {
+    display: block;
+    font-size: 11px;
+    color: #666666;
+    margin-bottom: 2px;
+}
+
+.date strong {
+    display: block;
+    font-size: 18px;
+}
+
 .info {
     flex: 1;
+    min-width: 0;
 }
 
 .info span {
@@ -319,31 +371,51 @@ nav {
 }
 
 .tag {
+    display: inline-block;
+    margin-left: 8px;
     background-color: #eeeeee;
     color: black;
-    padding: 5px;
+    padding: 4px 6px;
     font-size: 11px;
 }
 
+/* small label above the big total */
 .total {
+    margin-bottom: 20px;
+}
+
+.total span {
+    display: block;
+    color: #666666;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.total strong {
     font-size: 28px;
-    font-weight: bold;
 }
 
 .row {
-    margin: 15px 0;
+    margin: 18px 0;
 }
 
+/* name on the left, amount pushed to the right */
 .row-label {
     display: flex;
     align-items: center;
     gap: 10px;
+    font-size: 14px;
+}
+
+.row-label strong {
+    margin-left: auto;
 }
 
 .dot {
     width: 10px;
     height: 10px;
     display: inline-block;
+    flex-shrink: 0;
 }
 
 .dot.brown {
@@ -364,7 +436,11 @@ nav {
     margin-top: 20px;
 }
 
-/* tables */
+/* tables (scroll sideways inside their box instead of stretching the page) */
+.table-wrap {
+    overflow-x: auto;
+}
+
 .table {
     width: 100%;
     border-collapse: collapse;
@@ -381,6 +457,7 @@ nav {
 .table th {
     color: #666666;
     font-size: 12px;
+    white-space: nowrap;
 }
 
 .table-sub {
@@ -392,13 +469,9 @@ nav {
 
 /* benefits */
 .benefits {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
     gap: 15px;
-}
-
-.benefits .box {
-    min-width: 250px;
 }
 
 .benefit-list {
@@ -428,6 +501,7 @@ nav {
     border: 1px solid #cccccc;
     font-size: 14px;
     background-color: white;
+    width: 100%;
 }
 
 .add-form {
@@ -436,8 +510,12 @@ nav {
 
 .form-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
     gap: 15px;
+}
+
+.form-grid .field {
+    max-width: none;
 }
 
 .form-error {
@@ -447,6 +525,7 @@ nav {
 
 .form-actions {
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
     margin-top: 15px;
 }
@@ -477,8 +556,13 @@ nav {
     color: white;
 }
 
-.remove-btn {
+.card-actions {
+    display: flex;
+    gap: 8px;
     margin-top: 15px;
+}
+
+.card-btn {
     padding: 4px 8px;
     border: 1px solid currentColor;
     background-color: transparent;
@@ -487,35 +571,121 @@ nav {
     cursor: pointer;
 }
 
-/* small screens */
-@media (max-width: 800px) {
-    .table {
-        display: block;
-        overflow-x: auto;
+/* tablets and small laptops: narrower sidebar */
+@media (max-width: 1100px) {
+    .sidebar {
+        width: 190px;
+        padding: 15px;
     }
 
+    main {
+        padding: 20px;
+    }
+}
+
+/* phones: sidebar becomes a top bar with a sideways-scrolling menu */
+@media (max-width: 800px) {
     .wrapper {
         flex-direction: column;
     }
 
     .sidebar {
         width: 100%;
+        height: auto;
+        padding: 10px 15px;
         border-right: none;
         border-bottom: 1px solid #cccccc;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        position: static;
     }
 
-    .stats,
-    .cards,
-    .two-col {
-        flex-direction: column;
+    .logo {
+        margin-bottom: 0;
+    }
+
+    .nav-title,
+    .tip {
+        display: none;
+    }
+
+    /* Settings moves up next to the logo */
+    .sidebar-footer {
+        order: 1;
+        margin: 0 0 0 auto;
+    }
+
+    /* in a column layout, auto margins would shrink main to its content, so fill the width instead */
+    main {
+        width: 100%;
+        margin: 0;
+    }
+
+    nav {
+        order: 2;
+        width: 100%;
+        flex-direction: row;
+        gap: 5px;
+        margin-top: 10px;
+        overflow-x: auto;
+    }
+
+    .nav-link {
+        margin-bottom: 0;
+        padding: 10px 12px;
     }
 
     main {
         padding: 15px;
     }
 
-    header {
+    /* bigger tap targets */
+    .card-btn {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    /* 16px stops phones from zooming in when typing */
+    .field input,
+    .field select {
+        font-size: 16px;
+    }
+}
+
+/* small phones */
+@media (max-width: 480px) {
+    h2 {
+        font-size: 18px;
+    }
+
+    .total {
+        font-size: 22px;
+    }
+
+    .card-num {
+        letter-spacing: 1px;
+    }
+
+    /* amount and button drop below the card name */
+    .payment {
         flex-wrap: wrap;
+    }
+
+    .amount {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
         gap: 10px;
+        text-align: left;
+    }
+
+    .btn.small {
+        margin: 0 0 0 auto;
+    }
+
+    .form-actions .btn {
+        flex: 1;
     }
 }

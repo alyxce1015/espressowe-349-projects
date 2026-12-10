@@ -9,7 +9,7 @@ import PaymentsView from './views/PaymentsView.jsx';
 import BenefitsView from './views/BenefitsView.jsx';
 import SettingsView from './views/SettingsView.jsx';
 import { initialCards, initialPayments, initialTransactions } from './data.js';
-import { roundCents } from './utils.js';
+import { findCard, roundCents } from './utils.js';
 
 // text shown at the top of each screen
 const titles = {
@@ -50,11 +50,27 @@ function App() {
         }));
     }
 
+    function updateCard(id, changes) {
+        setCards(cards.map((card) => (card.id === id ? { ...card, ...changes } : card)));
+    }
+
     function markPaid(id) {
         const payment = payments.find((p) => p.id === id);
+        const card = findCard(cards, payment.cardId);
 
-        setPayments(payments.map((p) => (p.id === id ? { ...p, paid: true } : p)));
-        changeBalance(payment.cardId, -payment.amount);
+        // the balance can't go below $0, so remember how much was really taken off
+        // (that way "Undo" puts back the right amount)
+        const applied = card ? Math.min(payment.amount, card.balance) : 0;
+
+        setPayments(payments.map((p) => (p.id === id ? { ...p, paid: true, applied: applied } : p)));
+        changeBalance(payment.cardId, -applied);
+    }
+
+    function markUnpaid(id) {
+        const payment = payments.find((p) => p.id === id);
+
+        setPayments(payments.map((p) => (p.id === id ? { ...p, paid: false, applied: 0 } : p)));
+        changeBalance(payment.cardId, payment.applied || 0);
     }
 
     function addPayment(payment) {
@@ -64,6 +80,13 @@ function App() {
     function addTransaction(transaction) {
         setTransactions([...transactions, { ...transaction, id: Date.now() }]);
         changeBalance(transaction.cardId, transaction.amount);
+    }
+
+    function deleteTransaction(id) {
+        const transaction = transactions.find((t) => t.id === id);
+
+        setTransactions(transactions.filter((t) => t.id !== id));
+        changeBalance(transaction.cardId, -transaction.amount);
     }
 
     return (
@@ -78,17 +101,31 @@ function App() {
                         cards={cards}
                         payments={payments}
                         onAddCard={addCard}
+                        onUpdateCard={updateCard}
                         onRemoveCard={removeCard}
                         onMarkPaid={markPaid}
                         onNavigate={setView}
                     />
                 )}
-                {view === 'cards' && <MyCardsView cards={cards} onAddCard={addCard} onRemoveCard={removeCard} />}
+                {view === 'cards' && (
+                    <MyCardsView cards={cards} onAddCard={addCard} onUpdateCard={updateCard} onRemoveCard={removeCard} />
+                )}
                 {view === 'transactions' && (
-                    <TransactionsView transactions={transactions} cards={cards} onAddTransaction={addTransaction} />
+                    <TransactionsView
+                        transactions={transactions}
+                        cards={cards}
+                        onAddTransaction={addTransaction}
+                        onDeleteTransaction={deleteTransaction}
+                    />
                 )}
                 {view === 'payments' && (
-                    <PaymentsView payments={payments} cards={cards} onMarkPaid={markPaid} onAddPayment={addPayment} />
+                    <PaymentsView
+                        payments={payments}
+                        cards={cards}
+                        onMarkPaid={markPaid}
+                        onMarkUnpaid={markUnpaid}
+                        onAddPayment={addPayment}
+                    />
                 )}
                 {view === 'benefits' && <BenefitsView cards={cards} />}
                 {view === 'settings' && <SettingsView userName={userName} onChangeName={setUserName} />}

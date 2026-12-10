@@ -2,7 +2,7 @@ import PaymentRow from '../components/PaymentRow.jsx';
 import AddPaymentForm from '../components/AddPaymentForm.jsx';
 import { findCard, formatMoney, roundCents } from '../utils.js';
 
-function PaymentsView({ payments, cards, onMarkPaid, onAddPayment }) {
+function PaymentsView({ payments, cards, onMarkPaid, onMarkUnpaid, onAddPayment }) {
     // soonest due date first
     const sorted = [...payments].sort((a, b) => a.dueDate.localeCompare(b.dueDate));
 
@@ -35,6 +35,7 @@ function PaymentsView({ payments, cards, onMarkPaid, onAddPayment }) {
                         payment={payment}
                         card={findCard(cards, payment.cardId)}
                         onMarkPaid={onMarkPaid}
+                        onMarkUnpaid={onMarkUnpaid}
                     />
                 ))}
             </section>

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import AddTransactionForm from '../components/AddTransactionForm.jsx';
 import { formatMoney, findCard, roundCents } from '../utils.js';
 
-function TransactionsView({ transactions, cards, onAddTransaction }) {
+function TransactionsView({ transactions, cards, onAddTransaction, onDeleteTransaction }) {
     const [filter, setFilter] = useState('all');
 
     // pick the card filter, then sort newest first (dates are "YYYY-MM-DD" so they sort as text)
@@ -14,6 +14,12 @@ function TransactionsView({ transactions, cards, onAddTransaction }) {
     shown.forEach((transaction) => {
         total += transaction.amount;
     });
+
+    function handleDelete(transaction) {
+        if (window.confirm('Delete "' + transaction.description + '" (' + formatMoney(transaction.amount) + ')?')) {
+            onDeleteTransaction(transaction.id);
+        }
+    }
 
     return (
         <>
@@ -43,30 +49,42 @@ function TransactionsView({ transactions, cards, onAddTransaction }) {
                 {shown.length === 0 ? (
                     <p className="note">No transactions yet.</p>
                 ) : (
-                    <table className="table">
-                        <thead>
-                            <tr>
-                                <th>Date</th>
-                                <th>Description</th>
-                                <th>Card</th>
-                                <th>Amount</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {shown.map((transaction) => {
-                                const card = findCard(cards, transaction.cardId);
+                    <div className="table-wrap">
+                        <table className="table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Card</th>
+                                    <th>Amount</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {shown.map((transaction) => {
+                                    const card = findCard(cards, transaction.cardId);
 
-                                return (
-                                    <tr key={transaction.id}>
-                                        <td>{transaction.date}</td>
-                                        <td>{transaction.description}</td>
-                                        <td>{card ? card.name : 'Unknown card'}</td>
-                                        <td>{formatMoney(transaction.amount)}</td>
-                                    </tr>
-                                );
-                            })}
-                        </tbody>
-                    </table>
+                                    return (
+                                        <tr key={transaction.id}>
+                                            <td>{transaction.date}</td>
+                                            <td>{transaction.description}</td>
+                                            <td>{card ? card.name : 'Unknown card'}</td>
+                                            <td>{formatMoney(transaction.amount)}</td>
+                                            <td>
+                                                <button
+                                                    type="button"
+                                                    className="card-btn"
+                                                    onClick={() => handleDelete(transaction)}
+                                                >
+                                                    Delete
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    );
+                                })}
+                            </tbody>
+                        </table>
+                    </div>
                 )}
             </section>
         </>

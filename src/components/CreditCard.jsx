@@ -1,6 +1,6 @@
 import { formatMoney } from '../utils.js';
 
-function CreditCard({ card, onRemove }) {
+function CreditCard({ card, onEdit, onRemove }) {
     function handleRemove() {
         if (window.confirm('Remove ' + card.name + ' ending in ' + card.last4 + '?')) {
             onRemove(card.id);
@@ -22,9 +22,14 @@ function CreditCard({ card, onRemove }) {
                 </div>
                 <span className="network">{card.network}</span>
             </div>
-            {onRemove && (
-                <button type="button" className="remove-btn" onClick={handleRemove}>Remove</button>
-            )}
+            <div className="card-actions">
+                {onEdit && (
+                    <button type="button" className="card-btn" onClick={() => onEdit(card.id)}>Edit</button>
+                )}
+                {onRemove && (
+                    <button type="button" className="card-btn" onClick={handleRemove}>Remove</button>
+                )}
+            </div>
         </article>
     );
 }
