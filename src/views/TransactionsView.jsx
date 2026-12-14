@@ -5,16 +5,19 @@ import { formatMoney, findCard, roundCents } from '../utils.js';
 function TransactionsView({ transactions, cards, onAddTransaction, onDeleteTransaction }) {
     const [filter, setFilter] = useState('all');
 
-    // pick the card filter, then sort newest first (dates are "YYYY-MM-DD" so they sort as text)
+    // TRANSACTIONS: filter + sort - filter keeps the selected card's transactions (or all),
+    // sort puts the newest first (dates are "YYYY-MM-DD" so they sort as text)
     const shown = transactions
         .filter((transaction) => filter === 'all' || transaction.cardId === Number(filter))
         .sort((a, b) => b.date.localeCompare(a.date));
 
+    // TRANSACTIONS: total shown - adds up the amounts of the transactions on screen
     let total = 0;
     shown.forEach((transaction) => {
         total += transaction.amount;
     });
 
+    // TRANSACTIONS: confirm delete - only deletes if the user clicks OK
     function handleDelete(transaction) {
         if (window.confirm('Delete "' + transaction.description + '" (' + formatMoney(transaction.amount) + ')?')) {
             onDeleteTransaction(transaction.id);

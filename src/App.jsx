@@ -22,25 +22,29 @@ const titles = {
 };
 
 function App() {
+    // APP STATE: all the app's data lives here and is passed down to the screens as props
     const [view, setView] = useState('dashboard');
     const [userName, setUserName] = useState('Alyx');
     const [cards, setCards] = useState(initialCards);
     const [payments, setPayments] = useState(initialPayments);
     const [transactions, setTransactions] = useState(initialTransactions);
 
+    // ADD CARD: copies the card list and adds the new card at the end
     function addCard(card) {
-        // Date.now() gives a simple unique id; new cards start with no benefits listed
+        // Date.now() gives a simple unique id. (benefits defaulted to empty)
         setCards([...cards, { ...card, id: Date.now(), benefits: [] }]);
     }
 
+    // REMOVE CARD: filter keeps every card except the one with this id
     function removeCard(id) {
-        // also remove anything that belonged to that card
+        // also remove the payments and transactions that belonged to that card
         setCards(cards.filter((card) => card.id !== id));
         setPayments(payments.filter((payment) => payment.cardId !== id));
         setTransactions(transactions.filter((transaction) => transaction.cardId !== id));
     }
 
-    // changes one card's balance by amount (positive = spend, negative = pay off)
+    // UPDATE BALANCE: map finds the matching card and adds amount to its balance
+    // (positive = spend, negative = pay off, never goes below $0)
     function changeBalance(cardId, amount) {
         setCards(cards.map((card) => {
             if (card.id !== cardId) {
@@ -50,22 +54,24 @@ function App() {
         }));
     }
 
+    // EDIT CARD: map replaces the matching card's fields with the new values, other cards stay the same
     function updateCard(id, changes) {
         setCards(cards.map((card) => (card.id === id ? { ...card, ...changes } : card)));
     }
 
+    // MARK AS PAID: sets paid to true and lowers the card's balance by the payment
     function markPaid(id) {
         const payment = payments.find((p) => p.id === id);
         const card = findCard(cards, payment.cardId);
 
-        // the balance can't go below $0, so remember how much was really taken off
-        // (that way "Undo" puts back the right amount)
+        // the balance can't go below $0, so remember how much was really taken off (used by undo)
         const applied = card ? Math.min(payment.amount, card.balance) : 0;
 
         setPayments(payments.map((p) => (p.id === id ? { ...p, paid: true, applied: applied } : p)));
         changeBalance(payment.cardId, -applied);
     }
 
+    // UNDO PAID: sets paid back to false and adds the amount that was taken off back to the balance
     function markUnpaid(id) {
         const payment = payments.find((p) => p.id === id);
 
@@ -73,15 +79,18 @@ function App() {
         changeBalance(payment.cardId, payment.applied || 0);
     }
 
+    // ADD PAYMENT: copies the payment list and adds the new payment at the end
     function addPayment(payment) {
         setPayments([...payments, { ...payment, id: Date.now() }]);
     }
 
+    // ADD TRANSACTION: adds the purchase to the list and raises that card's balance
     function addTransaction(transaction) {
         setTransactions([...transactions, { ...transaction, id: Date.now() }]);
         changeBalance(transaction.cardId, transaction.amount);
     }
 
+    // DELETE TRANSACTION: removes the purchase and takes its amount back off the card's balance
     function deleteTransaction(id) {
         const transaction = transactions.find((t) => t.id === id);
 
@@ -91,11 +100,13 @@ function App() {
 
     return (
         <div className="wrapper">
+            {/* NAVIGATION: sidebar */}
             <Sidebar view={view} onNavigate={setView} />
 
             <main>
                 <Header title={titles[view]} userName={userName} />
 
+                {/* NAVIGATION: only the screen that matches `view` is shown */}
                 {view === 'dashboard' && (
                     <Dashboard
                         cards={cards}

@@ -120,16 +120,6 @@ nav {
     margin-top: 40px;
 }
 
-.tip {
-    padding: 15px;
-    background-color: #eeeeee;
-    border: 1px solid #cccccc;
-}
-
-.tip-icon {
-    font-size: 20px;
-}
-
 /* top bar */
 .subtitle,
 .section-text {
@@ -605,8 +595,7 @@ nav {
         margin-bottom: 0;
     }
 
-    .nav-title,
-    .tip {
+    .nav-title {
         display: none;
     }
 

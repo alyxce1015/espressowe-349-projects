@@ -7,12 +7,14 @@ const menuItems = [
 ];
 
 function Sidebar({ view, onNavigate }) {
+    // NAVIGATION: switch screen - tells App which screen to show (App's setView)
     // links stay <a> tags for the styling, but we stop the page from jumping
     function handleClick(e, id) {
         e.preventDefault();
         onNavigate(id);
     }
 
+    // NAVIGATION: highlight active link - adds the "active" class to the current screen's link
     function linkClass(id) {
         return id === view ? 'nav-link active' : 'nav-link';
     }
@@ -26,6 +28,7 @@ function Sidebar({ view, onNavigate }) {
 
             <p className="nav-title">MENU</p>
             <nav>
+                {/* map turns each menu item into a link */}
                 {menuItems.map((item) => (
                     <a href="#" key={item.id} className={linkClass(item.id)} onClick={(e) => handleClick(e, item.id)}>
                         <span className="icon">{item.icon}</span> {item.label}
@@ -38,10 +41,6 @@ function Sidebar({ view, onNavigate }) {
                 <a href="#" className={linkClass('settings')} onClick={(e) => handleClick(e, 'settings')}>
                     <span className="icon">⚙</span> Settings
                 </a>
-                <div className="tip">
-                    <span className="tip-icon">☕</span>
-                    <p><strong>Money, simplified.</strong><br />Less clutter. More clarity.</p>
-                </div>
             </div>
         </aside>
     );

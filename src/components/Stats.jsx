@@ -1,6 +1,7 @@
 import { formatMoney, getTotals } from '../utils.js';
 
 function Stats({ cards }) {
+    // DASHBOARD: totals - calculated from the cards every time, never stored
     const totals = getTotals(cards);
     const percent = totals.percentUsed.toFixed(1);
 

@@ -2,7 +2,7 @@ import PaymentRow from './PaymentRow.jsx';
 import { findCard } from '../utils.js';
 
 function UpcomingPayments({ payments, cards, onMarkPaid, onViewAll }) {
-    // only unpaid payments, soonest first
+    // DASHBOARD: upcoming payments - filter keeps only unpaid payments, sort puts the soonest first
     const upcoming = payments
         .filter((payment) => !payment.paid)
         .sort((a, b) => a.dueDate.localeCompare(b.dueDate));

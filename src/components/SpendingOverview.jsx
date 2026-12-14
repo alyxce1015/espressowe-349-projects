@@ -22,6 +22,7 @@ function SpendingOverview({ cards }) {
 
             {cards.map((card, index) => {
                 const color = colors[index % colors.length];
+                // DASHBOARD: spending share - this card's balance as a percent of the total (bar width)
                 const share = totals.balance > 0 ? (card.balance / totals.balance) * 100 : 0;
 
                 return (

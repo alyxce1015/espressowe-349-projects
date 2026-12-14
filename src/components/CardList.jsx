@@ -15,22 +15,26 @@ function CardList({ cards, onAdd, onUpdate, onRemove, onViewAll }) {
         onViewAll();
     }
 
+    // CARDS: open add form - closes the edit form so only one form shows at a time
     function handleOpenAdd(e) {
         e.preventDefault();
         setEditingId(null);
         setAdding(true);
     }
 
+    // CARDS: open edit form - remembers which card is being edited
     function handleOpenEdit(id) {
         setAdding(false);
         setEditingId(id);
     }
 
+    // CARDS: save new card - sends it to App, then closes the form
     function handleAdd(card) {
         onAdd(card);
         setAdding(false);
     }
 
+    // CARDS: save edited card - sends the changes to App, then closes the form
     function handleUpdate(changes) {
         onUpdate(editingId, changes);
         setEditingId(null);

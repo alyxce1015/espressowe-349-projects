@@ -10,7 +10,8 @@ const emptyForm = {
     color: 'dark',
 };
 
-// returns an error message, or '' if the form is ok
+// CARD FORM: validation - checks each rule in order and returns the first error message,
+// or '' if the form is ok
 function validate(form) {
     const limit = Number(form.limit);
     const balance = Number(form.balance);
@@ -43,11 +44,13 @@ function CardForm({ card, onSave, onCancel }) {
     const [form, setForm] = useState(startingForm);
     const [error, setError] = useState('');
 
-    // one change handler for every input, using the input's name
+    // CARD FORM: update input - one change handler for every input,
+    // the input's name picks which field gets updated
     function handleChange(e) {
         setForm({ ...form, [e.target.name]: e.target.value });
     }
 
+    // CARD FORM: submit - stops the page reload, validates, then sends the card up to App
     function handleSubmit(e) {
         e.preventDefault();
 

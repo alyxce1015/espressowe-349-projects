@@ -12,6 +12,8 @@ function AddTransactionForm({ cards, onAdd }) {
         return <p className="note">Add a card first to record a transaction.</p>;
     }
 
+    // TRANSACTION FORM: validate + submit - checks the fields, blocks purchases
+    // that would go over the card limit, then sends the transaction up to App
     function handleSubmit(e) {
         e.preventDefault();
 

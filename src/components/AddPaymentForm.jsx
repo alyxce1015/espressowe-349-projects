@@ -11,6 +11,8 @@ function AddPaymentForm({ cards, onAdd }) {
         return <p className="note">Add a card first to schedule a payment.</p>;
     }
 
+    // PAYMENT FORM: validate + submit - needs an amount over $0 and a due date,
+    // then sends the payment up to App
     function handleSubmit(e) {
         e.preventDefault();
 

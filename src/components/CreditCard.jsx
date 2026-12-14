@@ -1,6 +1,7 @@
 import { formatMoney } from '../utils.js';
 
 function CreditCard({ card, onEdit, onRemove }) {
+    // CARDS: confirm remove - only removes the card if the user clicks OK
     function handleRemove() {
         if (window.confirm('Remove ' + card.name + ' ending in ' + card.last4 + '?')) {
             onRemove(card.id);

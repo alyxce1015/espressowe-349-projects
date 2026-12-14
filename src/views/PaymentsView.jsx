@@ -3,9 +3,10 @@ import AddPaymentForm from '../components/AddPaymentForm.jsx';
 import { findCard, formatMoney, roundCents } from '../utils.js';
 
 function PaymentsView({ payments, cards, onMarkPaid, onMarkUnpaid, onAddPayment }) {
-    // soonest due date first
+    // PAYMENTS: sort by due date - copies the list and puts the soonest due date first
     const sorted = [...payments].sort((a, b) => a.dueDate.localeCompare(b.dueDate));
 
+    // PAYMENTS: total still due - adds up only the unpaid payments
     let totalDue = 0;
     payments.forEach((payment) => {
         if (!payment.paid) {
